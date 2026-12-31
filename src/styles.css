@@ -179,6 +179,17 @@ body {
   line-height: 1.5;
 }
 
+.taxi-item {
+  margin-bottom: 8px;
+}
+
+.taxi-name {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+
 .call-btn {
   display: inline-block;
   margin: 4px 0 12px;

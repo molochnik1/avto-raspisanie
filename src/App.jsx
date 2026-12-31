@@ -262,6 +262,14 @@ export default function App() {
                     </button>
                   </div>
                 )}
+                {active.taxis && active.taxis.map((taxi) => (
+                  <div className="taxi-item" key={taxi.phone}>
+                    <p className="taxi-name">{taxi.name}</p>
+                    <a className="call-btn" href={`tel:${taxi.phone}`}>
+                      ВЫЗВАТЬ ТАКСИ
+                    </a>
+                  </div>
+                ))}
                 {active.video && (
                   <div className="video-wrap">
                     <iframe
@@ -289,7 +297,7 @@ export default function App() {
                     )}
                     <Chat />
                   </>
-                ) : active.id === 'taksi' ? null : active.tables.length === 0 && !active.video ? (
+                ) : active.taxis ? null : active.tables.length === 0 && !active.video ? (
                   <p className="muted">Расписание для этого маршрута пока не добавлено.</p>
                 ) : (
                   active.tables.map((table, i) => (
