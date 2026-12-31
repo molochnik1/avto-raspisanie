@@ -220,7 +220,6 @@ export const routes = [
   {
     id: 'taksi',
     title: 'ТАКСИ',
-    subtitle: 'Максим — +7 912 081-02-10',
     phone: '+79120810210',
     tables: [],
   },
