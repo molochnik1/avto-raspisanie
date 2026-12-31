@@ -294,7 +294,7 @@ export default function App() {
                     )}
                     <Chat />
                   </>
-                ) : active.tables.length === 0 && !active.video && !active.phone ? (
+                ) : active.id === 'taksi' ? null : active.tables.length === 0 && !active.video && !active.phone ? (
                   <p className="muted">Расписание для этого маршрута пока не добавлено.</p>
                 ) : (
                   active.tables.map((table, i) => (
