@@ -281,7 +281,7 @@ export default function App() {
                   <>
                     {!chatTipClosed && (
                       <div className="scroll-tip" role="status">
-                        <span>Чат работает только через VPN.</span>
+                        <span>Наш чат работает через VPN или мобильный интернет.</span>
                         <button
                           type="button"
                           className="scroll-tip-close"
