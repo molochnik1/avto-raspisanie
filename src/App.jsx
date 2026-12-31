@@ -49,6 +49,7 @@ export default function App() {
   const [stats, setStats] = useState(null);
   const [statsError, setStatsError] = useState(null);
   const [scrollTipClosed, setScrollTipClosed] = useState(false);
+  const [chatTipClosed, setChatTipClosed] = useState(false);
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -99,6 +100,10 @@ export default function App() {
   useEffect(() => {
     fetch(`${API_BASE}/api/counter`).catch(() => {});
   }, []);
+
+  useEffect(() => {
+    setChatTipClosed(false);
+  }, [activeId]);
 
   useEffect(() => {
     if (!isStats) return;
@@ -273,7 +278,22 @@ export default function App() {
                   </div>
                 )}
                 {active.id === 'chat-katav' ? (
-                  <Chat />
+                  <>
+                    {!chatTipClosed && (
+                      <div className="scroll-tip" role="status">
+                        <span>Чат работает только через VPN.</span>
+                        <button
+                          type="button"
+                          className="scroll-tip-close"
+                          aria-label="Закрыть сообщение"
+                          onClick={() => setChatTipClosed(true)}
+                        >
+                          ×
+                        </button>
+                      </div>
+                    )}
+                    <Chat />
+                  </>
                 ) : active.tables.length === 0 && !active.video && !active.phone ? (
                   <p className="muted">Расписание для этого маршрута пока не добавлено.</p>
                 ) : (
