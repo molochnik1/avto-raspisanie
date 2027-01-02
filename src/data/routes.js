@@ -222,7 +222,6 @@ export const routes = [
     title: 'ТАКСИ',
     taxis: [
       { name: 'Пикник — диспетчер', phone: '+79193454110' },
-      { name: 'Катавское', phone: '+79124780760' },
     ],
     tables: [],
   },
